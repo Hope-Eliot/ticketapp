@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Liste des tickets — TicketApp{% endblock %}
+
+{% block content %}
+<h1>Tickets</h1>
+
+<form class="search-form" method="get" action="{{ url_for('main.index') }}">
+  <input type="text" name="q" placeholder="Rechercher..." value="{{ q }}" />
+  <select name="statut">
+    <option value="">Tous les statuts</option>
+    {% for s in statuts %}
+      <option value="{{ s }}" {% if filtre_statut == s %}selected{% endif %}>{{ s }}</option>
+    {% endfor %}
+  </select>
+  <select name="priorite">
+    <option value="">Toutes les priorités</option>
+    {% for p in priorites %}
+      <option value="{{ p }}" {% if filtre_priorite == p %}selected{% endif %}>{{ p }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn btn-secondary">Filtrer</button>
+  <a href="{{ url_for('main.index') }}" class="btn btn-outline">Réinitialiser</a>
+</form>
+
+{% if tickets %}
+<table class="ticket-table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Titre</th>
+      <th>Assigné</th>
+      <th>Priorité</th>
+      <th>Statut</th>
+      <th>Créé le</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for t in tickets %}
+    <tr>
+      <td>{{ t.id }}</td>
+      <td><a href="{{ url_for('main.detail', ticket_id=t.id) }}">{{ t.titre }}</a></td>
+      <td>{{ t.assigne or '—' }}</td>
+      <td><span class="badge badge-priorite-{{ t.priorite | lower }}">{{ t.priorite }}</span></td>
+      <td><span class="badge badge-statut-{{ t.statut | replace(' ', '-') | lower }}">{{ t.statut }}</span></td>
+      <td>{{ t.date_creation }}</td>
+      <td><a href="{{ url_for('main.detail', ticket_id=t.id) }}" class="btn btn-sm">Voir</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">Aucun ticket trouvé.</p>
+{% endif %}
+{% endblock %}

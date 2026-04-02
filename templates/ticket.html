@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Ticket #{{ ticket.id }} — TicketApp{% endblock %}
+
+{% block content %}
+<div class="ticket-detail">
+  <div class="ticket-header">
+    <h1>Ticket #{{ ticket.id }} — {{ ticket.titre }}</h1>
+    <span class="badge badge-statut-{{ ticket.statut | replace(' ', '-') | lower }}">{{ ticket.statut }}</span>
+  </div>
+
+  <div class="ticket-meta">
+    <span>Assigné : <strong>{{ ticket.assigne or '—' }}</strong></span>
+    <span>Priorité : <strong class="badge badge-priorite-{{ ticket.priorite | lower }}">{{ ticket.priorite }}</strong></span>
+    <span>Créé le : <strong>{{ ticket.date_creation }}</strong></span>
+    <span>Modifié le : <strong>{{ ticket.date_modification }}</strong></span>
+  </div>
+
+  <div class="ticket-body">
+    <h2>Description</h2>
+    <p>{{ ticket.description }}</p>
+  </div>
+
+  <div class="ticket-actions">
+    <h2>Changer le statut</h2>
+    <form method="post" action="{{ url_for('main.update_statut', ticket_id=ticket.id) }}" class="statut-form">
+      {% for s in statuts %}
+        <button type="submit" name="statut" value="{{ s }}"
+          class="btn {% if ticket.statut == s %}btn-primary{% else %}btn-outline{% endif %}">
+          {{ s }}
+        </button>
+      {% endfor %}
+    </form>
+  </div>
+
+  <a href="{{ url_for('main.index') }}" class="btn btn-secondary back-btn">Retour à la liste</a>
+</div>
+{% endblock %}

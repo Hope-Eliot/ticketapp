@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Nouveau ticket — TicketApp{% endblock %}
+
+{% block content %}
+<h1>Créer un ticket</h1>
+
+<form class="ticket-form" method="post" action="{{ url_for('main.create') }}">
+  <div class="form-group">
+    <label for="titre">Titre <span class="required">*</span></label>
+    <input type="text" id="titre" name="titre" value="{{ titre }}" required maxlength="150" />
+  </div>
+
+  <div class="form-group">
+    <label for="description">Description <span class="required">*</span></label>
+    <textarea id="description" name="description" rows="5" required>{{ description }}</textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="assigne">Assigné à</label>
+    <input type="text" id="assigne" name="assigne" value="{{ assigne }}" maxlength="100" />
+  </div>
+
+  <div class="form-group">
+    <label for="priorite">Priorité</label>
+    <select id="priorite" name="priorite">
+      {% for p in priorites %}
+        <option value="{{ p }}" {% if priorite == p %}selected{% endif %}>{{ p }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Créer le ticket</button>
+    <a href="{{ url_for('main.index') }}" class="btn btn-outline">Annuler</a>
+  </div>
+</form>
+{% endblock %}
